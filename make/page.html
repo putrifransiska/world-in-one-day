@@ -27,9 +27,9 @@
     height:15px;margin-top:9px;font-size:8.6px;font-weight:700;letter-spacing:.19em;text-transform:uppercase}
   .kick .l{color:var(--red)}
   .kick .r{color:var(--soft);font-weight:600;letter-spacing:.13em}
-  .mast{height:64px;text-align:center}
-  .mast h1{font-family:'Playfair Display',serif;font-weight:900;font-size:58px;line-height:1;
-    letter-spacing:-.015em;margin-top:5px}
+  .mast{height:68px;text-align:center}
+  .mast h1{font-family:'Playfair Display',serif;font-weight:900;font-size:56px;line-height:1;
+    letter-spacing:-.015em;margin-top:4px}
   .motto{height:19px;text-align:center;font-family:'Source Serif 4',serif;font-style:italic;
     font-size:11.6px;color:var(--soft)}
   .motto b{font-style:normal;font-weight:600;color:var(--ink)}
@@ -95,7 +95,13 @@
   .dc h4{font-size:6.8px;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:var(--red);margin-bottom:2px}
   .dc p{font-size:7.2px;line-height:1.34;color:var(--soft)}
   .dc p b{color:var(--ink);font-weight:700}
-  .map svg{display:block;width:100%;height:126px}
+  .map svg{display:block;width:100%;height:112px}
+  .tally{margin-top:5px;border-top:1px solid var(--rule);padding-top:4px}
+  .tl{display:grid;grid-template-columns:78px 1fr 10px;align-items:center;gap:6px;
+    font-size:7.2px;line-height:1.62;color:var(--soft);font-weight:600;
+    letter-spacing:.03em;text-transform:uppercase}
+  .tl i{display:block;height:5px;background:var(--ink);width:calc(var(--n) * 16.6%)}
+  .tl b{color:var(--ink);font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
   .foot{display:flex;justify-content:space-between;align-items:center;height:17px;margin-top:3px;flex:none;
     border-top:1px solid var(--rule);font-size:6.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);font-weight:600}
   .foot .mid2{color:var(--ink);letter-spacing:.06em}
@@ -365,14 +371,13 @@
   <div class="regions">
     <span class="rg x"><i></i>N. America <b>4</b></span>
     <span class="rg p"><i></i>Latin America <b>3</b></span>
-    <span class="rg p"><i></i>Europe <b>5</b></span>
+    <span class="rg p"><i></i>Europe <b>6</b></span>
     <span class="rg w"><i></i>Middle East <b>6</b></span>
     <span class="rg h"><i></i>Africa <b>4</b></span>
-    <span class="rg w"><i></i>South Asia <b>1</b></span>
+    <span class="rg w"><i></i>South Asia <b>2</b></span>
     <span class="rg e"><i></i>East Asia <b>3</b></span>
-    <span class="rg h"><i></i>S.E. Asia <b>3</b></span>
+    <span class="rg h"><i></i>S.E. Asia <b>2</b></span>
     <span class="rg p"><i></i>Oceania <b>1</b></span>
-    <span class="rg x"><i></i>World <b>1</b></span>
   </div>
 
   <div class="row hero">
@@ -478,18 +483,29 @@
         </g>
         <g font-family="Inter,sans-serif" font-size="7" font-weight="800" fill="#F7F2E7" text-anchor="middle">
           <g><circle cx="66" cy="34" r="6.4" fill="#A32B31"/><text x="66" y="36.4">1</text></g>
-          <g><circle cx="163" cy="30" r="6.4" fill="#1C4A67"/><text x="163" y="32.4">2</text></g>
-          <g><circle cx="197" cy="55" r="6.4" fill="#A32B31"/><text x="197" y="57.4">3</text></g>
-          <g><circle cx="181" cy="31" r="6.4" fill="#A32B31"/><text x="181" y="33.4">4</text></g>
-          <g><circle cx="187" cy="60" r="6.4" fill="#A32B31"/><text x="187" y="62.4">5</text></g>
-          <g><circle cx="64" cy="43" r="6.4" fill="#9C6B15"/><text x="64" y="45.4">6</text></g>
-          <g><circle cx="247" cy="42" r="6.4" fill="#9C6B15"/><text x="247" y="44.4">7</text></g>
+          <g><circle cx="162" cy="31" r="6.4" fill="#1C4A67"/><text x="162" y="33.4">2</text></g>
+          <g><circle cx="238" cy="71" r="6.4" fill="#A32B31"/><text x="238" y="73.4">3</text></g>
+          <g><circle cx="176" cy="24" r="6.4" fill="#A32B31"/><text x="176" y="26.4">4</text></g>
+          <g><circle cx="226" cy="65" r="6.4" fill="#A32B31"/><text x="226" y="67.4">5</text></g>
+          <g><circle cx="55" cy="45" r="6.4" fill="#9C6B15"/><text x="55" y="47.4">6</text></g>
+          <g><circle cx="260" cy="34" r="6.4" fill="#9C6B15"/><text x="260" y="36.4">7</text></g>
           <g><circle cx="170" cy="80" r="6.4" fill="#2A6A5F"/><text x="170" y="82.4">8</text></g>
-          <g><circle cx="238" cy="80" r="6.4" fill="#A32B31"/><text x="238" y="82.4">9</text></g>
+          <g><circle cx="252" cy="103" r="6.4" fill="#A32B31"/><text x="252" y="105.4">9</text></g>
           <g><circle cx="86" cy="116" r="6.4" fill="#9C6B15"/><text x="86" y="118.4">10</text></g>
-          <g><circle cx="232" cy="70" r="6.4" fill="#A32B31"/><text x="232" y="72.4">11</text></g>
+          <g><circle cx="262" cy="94" r="6.4" fill="#A32B31"/><text x="262" y="96.4">11</text></g>
         </g>
       </svg>
+      <div class="tally">
+        <div class="tl"><span>Middle East</span><i style="--n:6"></i><b>6</b></div>
+        <div class="tl"><span>Europe</span><i style="--n:6"></i><b>6</b></div>
+        <div class="tl"><span>N. America</span><i style="--n:4"></i><b>4</b></div>
+        <div class="tl"><span>Africa</span><i style="--n:4"></i><b>4</b></div>
+        <div class="tl"><span>Latin America</span><i style="--n:3"></i><b>3</b></div>
+        <div class="tl"><span>East Asia</span><i style="--n:3"></i><b>3</b></div>
+        <div class="tl"><span>South Asia</span><i style="--n:2"></i><b>2</b></div>
+        <div class="tl"><span>S.E. Asia</span><i style="--n:2"></i><b>2</b></div>
+        <div class="tl"><span>Oceania</span><i style="--n:1"></i><b>1</b></div>
+      </div>
     </section>
 
     <section class="also-wrap">
@@ -528,6 +544,10 @@
       <div class="dc">
         <h4>Date check — left out of this edition</h4>
         <p><b>Wed 25 Nov:</b> the parade's postponement was announced; the storm it met arrived Thursday. Nvidia's slide and the Kospi's 6.2% fall. The tariff plan, first reported Wednesday. Shenzhou-24's launch.</p>
+      </div>
+      <div class="dc">
+        <h4>How this page was made</h4>
+        <p>Every line was read in a Thursday dispatch from AP, Reuters, Euronews, Xinhua, NPR, Anadolu or a government statement; numbers are as those reports gave them. <b>Nothing here is a photograph:</b> the eleven scenes are drawn vectors, made for this page. Stories dated Wednesday were moved to the check above, not folded into Thursday.</p>
       </div>
     </section>
   </div>
