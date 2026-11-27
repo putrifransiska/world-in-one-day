@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The World in One Day — Thursday 26 November 2026</title>
+<link rel="stylesheet" href="./fonts/fonts.css">
+<style>
+  :root{
+    --paper:#F7F2E7;
+    --paper-2:#EFE7D6;
+    --ink:#141A21;
+    --soft:#4A515A;
+    --rule:#C6BBA4;
+    --red:#A32B31;
+    --blue:#1C4A67;
+    --ochre:#9C6B15;
+    --teal:#2A6A5F;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1024px;height:1024px;background:var(--paper);color:var(--ink);
+    font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+  .page{width:1024px;height:1024px;padding:0 22px;position:relative;display:flex;flex-direction:column}
+
+  /* ---------- masthead ---------- */
+  .topbar{height:5px;background:var(--ink);margin:0 -22px}
+  .kick{display:flex;justify-content:space-between;align-items:baseline;
+    height:15px;margin-top:9px;font-size:8.6px;font-weight:700;letter-spacing:.19em;text-transform:uppercase}
+  .kick .l{color:var(--red)}
+  .kick .r{color:var(--soft);font-weight:600;letter-spacing:.13em}
+  .mast{height:64px;text-align:center}
+  .mast h1{font-family:'Playfair Display',serif;font-weight:900;font-size:58px;line-height:1;
+    letter-spacing:-.015em;margin-top:5px}
+  .motto{height:19px;text-align:center;font-family:'Source Serif 4',serif;font-style:italic;
+    font-size:11.6px;color:var(--soft)}
+  .motto b{font-style:normal;font-weight:600;color:var(--ink)}
+
+  /* ---------- stats ---------- */
+  .stats{display:grid;grid-template-columns:repeat(8,1fr);border-top:2px solid var(--ink);
+    border-bottom:1px solid var(--rule);height:60px;margin-top:6px}
+  .stat{padding:6px 8px 0;border-left:1px solid var(--rule);text-align:center}
+  .stat:first-child{border-left:0}
+  .stat .n{font-family:'Playfair Display',serif;font-weight:900;font-size:23px;line-height:1;letter-spacing:-.01em}
+  .stat .t{font-size:7.3px;line-height:1.28;color:var(--soft);letter-spacing:.03em;margin-top:4px;
+    text-transform:uppercase;font-weight:600}
+
+  /* ---------- regions ---------- */
+  .regions{display:flex;justify-content:space-between;align-items:center;height:24px;
+    font-size:7.6px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+  .rg{display:flex;align-items:center;gap:4px;color:var(--soft)}
+  .rg i{width:6px;height:6px;border-radius:1px;background:var(--ink);display:block}
+  .rg b{color:var(--ink);font-weight:800}
+  .rg.w i{background:var(--red)} .rg.p i{background:var(--blue)} .rg.e i{background:var(--ochre)}
+  .rg.h i{background:var(--teal)} .rg.x i{background:var(--soft)}
+
+  /* ---------- cards ---------- */
+  .row{display:grid;gap:11px}
+  .row.hero{grid-template-columns:repeat(3,1fr);height:231px;border-top:1px solid var(--ink);padding-top:6px}
+  .row.mid{grid-template-columns:repeat(4,1fr);height:153px}
+  .row.mid.a{border-bottom:0;border-top:1px solid var(--rule);padding-top:6px;height:159px}
+  .card{display:flex;flex-direction:column;min-width:0}
+  .art{position:relative;overflow:hidden;background:var(--paper-2);border:1px solid rgba(20,26,33,.16)}
+  .art svg{display:block;width:100%;height:100%}
+  .hero .art{height:118px}
+  .mid  .art{height:74px}
+  .ck{display:flex;align-items:center;gap:5px;margin-top:4px;font-size:7px;
+    letter-spacing:.11em;text-transform:uppercase;font-weight:700;color:var(--soft);white-space:nowrap;overflow:hidden}
+  .ck .pl{color:var(--ink)}
+  .ck .tg{margin-left:auto;border:1px solid currentColor;padding:0 3px;font-size:6.4px;letter-spacing:.09em;color:var(--acc)}
+  .card h2{font-family:'Playfair Display',serif;font-weight:800;letter-spacing:-.006em}
+  .hero h2{font-size:20px;line-height:1.08;margin-top:3px}
+  .mid  h2{font-size:14.2px;line-height:1.09;margin-top:2px}
+  .deck{font-family:'Source Serif 4',serif;font-size:9.4px;line-height:1.2;color:var(--soft);margin-top:3px}
+  .mid .deck{font-size:8.2px;line-height:1.18;margin-top:2px;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .hero .deck{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .src{margin-top:auto;padding-top:2px;font-size:6.5px;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--soft);font-weight:600}
+  .hero .acc{color:var(--acc)}
+
+  /* ---------- bottom ---------- */
+  .bottom{flex:1;min-height:0;display:grid;grid-template-columns:296px 1fr 292px;gap:12px;
+    border-top:2px solid var(--ink);padding-top:7px}
+  .bh{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--ink);
+    padding-bottom:2px;margin-bottom:5px}
+  .bh h3{font-size:8.2px;letter-spacing:.16em;text-transform:uppercase;font-weight:800}
+  .bh span{font-size:6.6px;letter-spacing:.07em;text-transform:uppercase;color:var(--soft);font-weight:600}
+  .also{display:grid;grid-template-columns:1fr 1fr;column-gap:11px;row-gap:0}
+  .it{display:flex;gap:4px;font-size:8px;line-height:1.44;color:var(--ink)}
+  .it b{font-variant-numeric:tabular-nums;color:var(--soft);font-weight:700;min-width:11px;text-align:right}
+  .it span{display:block}
+  .it em{font-style:normal;font-weight:700;letter-spacing:.02em}
+  .utc .line{display:flex;gap:5px;font-size:7.6px;line-height:1.5;color:var(--ink)}
+  .utc .line b{font-variant-numeric:tabular-nums;color:var(--acc);font-weight:800}
+  .dc{margin-top:7px;border:1px solid var(--rule);padding:4px 5px 5px;background:rgba(198,187,164,.12)}
+  .dc h4{font-size:6.8px;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:var(--red);margin-bottom:2px}
+  .dc p{font-size:7.2px;line-height:1.34;color:var(--soft)}
+  .dc p b{color:var(--ink);font-weight:700}
+  .map svg{display:block;width:100%;height:126px}
+  .foot{display:flex;justify-content:space-between;align-items:center;height:17px;margin-top:3px;flex:none;
+    border-top:1px solid var(--rule);font-size:6.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);font-weight:600}
+  .foot .mid2{color:var(--ink);letter-spacing:.06em}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- 01 storm / new york -->
+    <symbol id="s-storm" viewBox="0 0 300 120">
+      <rect width="300" height="120" fill="#E7DCC6"/>
+      <g stroke="#F7F2E7" stroke-width="1.2" opacity=".6">
+        <path d="M10 16 L-2 48"/><path d="M34 8 L20 44"/><path d="M58 18 L44 50"/><path d="M82 6 L68 42"/>
+        <path d="M106 14 L92 46"/><path d="M130 4 L116 40"/><path d="M154 16 L140 48"/><path d="M178 8 L164 44"/>
+        <path d="M202 18 L188 50"/><path d="M226 6 L212 42"/><path d="M250 16 L236 48"/><path d="M274 10 L260 46"/>
+        <path d="M296 20 L284 52"/>
+      </g>
+      <g stroke="#141A21" fill="none" stroke-width="1.5" opacity=".45">
+        <path d="M4 24 q26 -12 52 0"/><path d="M4 36 q34 -14 68 0"/><path d="M232 26 q30 -13 60 0"/>
+      </g>
+      <g fill="#141A21">
+        <rect x="0" y="86" width="26" height="34"/><rect x="30" y="72" width="18" height="48"/>
+        <rect x="52" y="90" width="30" height="30"/><rect x="86" y="64" width="16" height="56"/>
+        <rect x="106" y="80" width="26" height="40"/><rect x="136" y="92" width="20" height="28"/>
+        <rect x="160" y="70" width="16" height="50"/><rect x="180" y="86" width="28" height="34"/>
+        <rect x="212" y="60" width="16" height="60"/><rect x="232" y="82" width="24" height="38"/>
+        <rect x="260" y="92" width="18" height="28"/><rect x="282" y="74" width="18" height="46"/>
+      </g>
+      <g stroke="#F7F2E7" stroke-width="1.4" fill="none" opacity=".75">
+        <path d="M140 52 q10 -6 20 0 q10 6 20 0"/>
+      </g>
+      <g transform="translate(150 44) rotate(-11)">
+        <ellipse cx="0" cy="0" rx="46" ry="33" fill="#A32B31"/>
+        <path d="M-46 0 q46 -19 92 0" stroke="#F7F2E7" stroke-width="1.4" fill="none" opacity=".85"/>
+        <path d="M-19 0 q19 -15 38 0" stroke="#F7F2E7" stroke-width="1.2" fill="none" opacity=".7"/>
+        <text x="0" y="10" text-anchor="middle" font-family="'Playfair Display',serif" font-weight="900"
+          font-size="30" fill="#F7F2E7">100</text>
+        <g stroke="#141A21" stroke-width="1.3" fill="none">
+          <path d="M-26 28 q-14 18 -30 30"/><path d="M26 28 q14 18 30 30"/>
+        </g>
+      </g>
+      <g fill="#141A21">
+        <circle cx="96" cy="92" r="4.5"/><rect x="91" y="97" width="10" height="16" rx="2"/>
+        <circle cx="204" cy="92" r="4.5"/><rect x="199" y="97" width="10" height="16" rx="2"/>
+      </g>
+      <rect x="0" y="112" width="300" height="8" fill="#141A21"/>
+    </symbol>
+
+    <!-- 02 EU summit -->
+    <symbol id="s-summit" viewBox="0 0 300 120">
+      <rect width="300" height="120" fill="#DDE4E6"/>
+      <ellipse cx="150" cy="72" rx="104" ry="34" fill="#1C4A67" opacity=".18"/>
+      <ellipse cx="150" cy="70" rx="86" ry="27" fill="#F7F2E7" stroke="#1C4A67" stroke-width="1.4"/>
+      <g fill="#141A21">
+        <rect x="60"  y="38" width="16" height="9" rx="2"/><rect x="96"  y="26" width="16" height="9" rx="2"/>
+        <rect x="144" y="22" width="16" height="9" rx="2"/><rect x="192" y="26" width="16" height="9" rx="2"/>
+        <rect x="228" y="38" width="16" height="9" rx="2"/><rect x="226" y="92" width="16" height="9" rx="2"/>
+        <rect x="192" y="102" width="16" height="9" rx="2"/><rect x="144" y="106" width="16" height="9" rx="2"/>
+        <rect x="96"  y="102" width="16" height="9" rx="2"/><rect x="60"  y="92" width="16" height="9" rx="2"/>
+      </g>
+      <g transform="translate(238 96) rotate(28)"><rect x="-8" y="-4" width="16" height="8" rx="2" fill="#A32B31"/></g>
+      <text x="150" y="86" text-anchor="middle" font-family="'Playfair Display',serif" font-weight="900"
+        font-size="46" fill="#A32B31" opacity=".92">€</text>
+      <g stroke="#1C4A67" stroke-width="1.1" opacity=".55">
+        <path d="M28 58 h30"/><path d="M28 64 h20"/><path d="M242 54 h30"/><path d="M254 60 h18"/>
+      </g>
+      <rect x="0" y="112" width="300" height="8" fill="#141A21"/>
+    </symbol>
+
+    <!-- 03 kuwait drones / hormuz -->
+    <symbol id="s-gulf" viewBox="0 0 300 120">
+      <rect width="300" height="120" fill="#E3D6C4"/>
+      <circle cx="236" cy="34" r="16" fill="#A32B31" opacity=".9"/>
+      <path d="M0 84 h300 v36 H0 z" fill="#1C4A67" opacity=".22"/>
+      <path d="M0 84 h300" stroke="#1C4A67" stroke-width="1.2" opacity=".7"/>
+      <g fill="#141A21">
+        <path d="M170 84 q10 -26 30 -26 q20 0 30 26 z"/>
+        <rect x="196" y="52" width="8" height="10"/>
+        <rect x="150" y="70" width="14" height="14"/><rect x="230" y="66" width="18" height="18"/>
+        <rect x="14" y="66" width="34" height="18" rx="2"/><rect x="24" y="56" width="16" height="10" rx="2"/>
+      </g>
+      <g fill="#A32B31">
+        <path d="M64 30 l26 8 l-26 8 l5 -8 z"/>
+        <path d="M104 20 l24 7 l-24 7 l5 -7 z"/>
+        <path d="M140 40 l22 6 l-22 6 l4 -6 z"/>
+      </g>
+      <g stroke="#A32B31" stroke-width="1" stroke-dasharray="3 3" opacity=".8">
+        <path d="M64 38 L118 74"/><path d="M104 27 L146 46"/><path d="M140 46 L158 62"/>
+      </g>
+      <g fill="#141A21"><path d="M118 72 l6 -4 l1 6 z"/><path d="M112 80 l6 -4 l1 6 z"/></g>
+      <g stroke="#F7F2E7" stroke-width="1.2" opacity=".5"><path d="M0 96 h300"/><path d="M0 104 h300"/></g>
+      <rect x="0" y="112" width="300" height="8" fill="#141A21"/>
+    </symbol>
+
+    <!-- 04 kyiv barrage -->
+    <symbol id="s-kyiv" viewBox="0 0 300 120">
+      <rect width="300" height="120" fill="#C9CFD2"/>
+      <g fill="#141A21" opacity=".9">
+        <rect x="4" y="74" width="26" height="46"/><rect x="34" y="62" width="18" height="58"/>
+        <rect x="56" y="80" width="30" height="40"/><rect x="200" y="70" width="20" height="50"/>
+        <rect x="224" y="80" width="34" height="40"/><rect x="262" y="64" width="18" height="56"/>
+      </g>
+      <g stroke="#A32B31" stroke-width="2.4">
+        <path d="M10 8 L96 66"/><path d="M40 4 L118 58"/><path d="M188 6 L120 54"/>
+      </g>
+      <g fill="#A32B31"><path d="M96 66 l-10 -1 l6 -8 z"/><path d="M118 58 l-10 -2 l7 -7 z"/><path d="M120 54 l10 -3 l-6 9 z"/></g>
+      <g fill="#141A21">
+        <path d="M150 120 l14 -64 l14 64 z" opacity=".9"/>
+        <rect x="151" y="66" width="26" height="3"/>
+        <rect x="156" y="80" width="16" height="3"/><rect x="161" y="94" width="6" height="3"/>
+        <path d="M150 120 l28 0" stroke="#141A21" stroke-width="3"/>
+      </g>
+      <g fill="#F7F2E7" opacity=".7"><circle cx="248" cy="30" r="10"/></g>
+      <g stroke="#141A21" stroke-width="1" opacity=".35"><path d="M0 96 h300"/></g>
+      <rect x="0" y="112" width="300" height="8" fill="#141A21"/>
+    </symbol>
+
+    <!-- 05 gaza strikes -->
+    <symbol id="s-gaza" viewBox="0 0 300 120">
+      <rect width="300" height="120" fill="#E6DACB"/>
+      <g fill="#141A21">
+        <path d="M6 120 v-44 h30 v-8 h14 v52 z"/>
+        <path d="M58 120 v-30 h26 v-10 h10 v40 z"/>
+        <path d="M104 120 v-52 h34 v52 z"/>
+        <path d="M148 120 v-36 h22 v-12 h12 v48 z"/>
+        <path d="M194 120 v-46 h30 v46 z"/>
+        <path d="M234 120 v-28 h24 v-14 h12 v42 z"/>
+        <path d="M274 120 v-40 h22 v40 z"/>
+      </g>
+      <g fill="#141A21" opacity=".28">
+        <circle cx="96" cy="52" r="12"/><circle cx="112" cy="40" r="15"/><circle cx="128" cy="54" r="11"/>
+        <circle cx="204" cy="48" r="10"/><circle cx="218" cy="38" r="13"/>
+      </g>
+      <path d="M170 0 L214 0 L196 120 L176 120 z" fill="#F7F2E7" opacity=".28"/>
+      <g stroke="#A32B31" stroke-width="1.6" opacity=".85">
+        <path d="M40 96 l-12 -12"/><path d="M40 96 l14 -10"/>
+      </g>
+      <rect x="0" y="112" width="300" height="8" fill="#141A21"/>
+    </symbol>
+
+    <!-- 06 tariffs -->
+    <symbol id="s-trade" viewBox="0 0 300 120">
+      <rect width="300" height="120" fill="#E8DFC9"/>
+      <g fill="#141A21">
+        <rect x="16" y="74" width="44" height="18"/><rect x="62" y="74" width="44" height="18"/>
+        <rect x="16" y="54" width="44" height="18"/><rect x="62" y="54" width="44" height="18"/>
+        <rect x="16" y="34" width="44" height="18"/><rect x="62" y="34" width="44" height="18"/>
+        <rect x="39" y="12" width="44" height="18" opacity=".55"/>
+      </g>
+      <g stroke="#9C6B15" stroke-width="1.2" opacity=".7"><path d="M16 74 h90"/><path d="M16 54 h90"/><path d="M16 34 h90"/></g>
+      <g stroke="#A32B31" stroke-width="7" fill="none" stroke-linecap="square">
+        <path d="M150 106 L258 34"/><path d="M234 24 L262 30 L252 56" stroke-linejoin="miter"/>
+      </g>
+      <text x="176" y="104" font-family="'Playfair Display',serif" font-weight="900" font-size="40" fill="#141A21">20<tspan font-size="24">%</tspan></text>
+      <rect x="0" y="112" width="300" height="8" fill="#141A21"/>
+    </symbol>
+
+    <!-- 07 korea rate -->
+    <symbol id="s-rate" viewBox="0 0 300 120">
+      <rect width="300" height="120" fill="#E9E0CB"/>
+      <g stroke="#141A21" stroke-width=".8" opacity=".22">
+        <path d="M18 26 h268"/><path d="M18 54 h268"/><path d="M18 82 h268"/><path d="M18 104 h268"/>
+      </g>
+      <path d="M18 96 L74 92 L118 96 L160 70 L204 58 L252 24 L282 20 L282 108 L18 108 z" fill="#9C6B15" opacity=".18"/>
+      <path d="M18 96 L74 92 L118 96 L160 70 L204 58 L252 24 L282 20" fill="none" stroke="#9C6B15" stroke-width="3"/>
+      <circle cx="282" cy="20" r="5.5" fill="#A32B31"/>
+      <text x="176" y="104" font-family="'Playfair Display',serif" font-weight="900" font-size="30" fill="#141A21">3.25<tspan font-size="18">%</tspan></text>
+      <rect x="0" y="112" width="300" height="8" fill="#141A21"/>
+    </symbol>
+
+    <!-- 08 ebola clinic -->
+    <symbol id="s-ebola" viewBox="0 0 300 120">
+      <rect width="300" height="120" fill="#DBE4DA"/>
+      <path d="M150 18 L38 108 L262 108 Z" fill="#F7F2E7" stroke="#141A21" stroke-width="1.6"/>
+      <path d="M150 18 L150 108" stroke="#141A21" stroke-width="1" opacity=".3"/>
+      <rect x="140" y="52" width="20" height="7" fill="#A32B31"/>
+      <rect x="146" y="46" width="8" height="19" fill="#A32B31"/>
+      <g fill="#141A21">
+        <circle cx="60" cy="86" r="7"/><rect x="52" y="93" width="16" height="22" rx="3"/>
+        <circle cx="92" cy="92" r="6"/><rect x="85" y="98" width="14" height="18" rx="3"/>
+      </g>
+      <g fill="#A32B31" opacity=".85"><rect x="200" y="98" width="46" height="4" rx="2"/><rect x="200" y="94" width="6" height="12"/><rect x="240" y="94" width="6" height="12"/></g>
+      <g stroke="#141A21" stroke-width="1" opacity=".3"><path d="M0 96 h300"/></g>
+      <rect x="0" y="112" width="300" height="8" fill="#141A21"/>
+    </symbol>
+
+    <!-- 09 indonesia mine -->
+    <symbol id="s-mine" viewBox="0 0 300 120">
+      <rect width="300" height="120" fill="#E7DDC8"/>
+      <path d="M0 96 q40 -34 84 -30 q46 4 74 -12 q40 -22 142 10 v56 H0 z" fill="#141A21" opacity=".9"/>
+      <ellipse cx="132" cy="96" rx="60" ry="18" fill="#1C4A67"/>
+      <ellipse cx="132" cy="92" rx="60" ry="14" fill="#2A6A5F" opacity=".9"/>
+      <g stroke="#141A21" stroke-width="2.6" fill="none">
+        <path d="M212 118 V26"/><path d="M212 26 H162"/><path d="M162 26 V66"/>
+      </g>
+      <g fill="#A32B31"><rect x="154" y="66" width="16" height="12"/></g>
+      <g fill="#F7F2E7" opacity=".85"><rect x="80" y="84" width="10" height="4"/><rect x="96" y="90" width="12" height="4"/></g>
+      <g fill="#141A21"><circle cx="60" cy="66" r="5"/><rect x="55" y="71" width="10" height="16" rx="2"/>
+        <circle cx="76" cy="70" r="5"/><rect x="71" y="75" width="10" height="14" rx="2"/></g>
+      <rect x="0" y="112" width="300" height="8" fill="#141A21"/>
+    </symbol>
+
+    <!-- 10 argentina central bank -->
+    <symbol id="s-bank" viewBox="0 0 300 120">
+      <rect width="300" height="120" fill="#E9E0CB"/>
+      <g fill="#141A21">
+        <path d="M60 34 L150 10 L240 34 z"/>
+        <rect x="60" y="36" width="180" height="7"/>
+        <rect x="70" y="46" width="12" height="56"/><rect x="98" y="46" width="12" height="56"/>
+        <rect x="126" y="46" width="12" height="56"/><rect x="154" y="46" width="12" height="56"/>
+        <rect x="182" y="46" width="12" height="56"/><rect x="210" y="46" width="12" height="56"/>
+        <rect x="54" y="102" width="192" height="10"/>
+      </g>
+      <g stroke="#F7F2E7" stroke-width="1" opacity=".5"><path d="M60 40 h180"/></g>
+      <circle cx="246" cy="74" r="26" fill="none" stroke="#A32B31" stroke-width="5"/>
+      <path d="M228 92 L264 56" stroke="#A32B31" stroke-width="5"/>
+      <text x="246" y="83" text-anchor="middle" font-family="'Playfair Display',serif" font-weight="900" font-size="22" fill="#A32B31">$</text>
+      <rect x="0" y="112" width="300" height="8" fill="#141A21"/>
+    </symbol>
+
+    <!-- 11 bangkok refinery -->
+    <symbol id="s-bangkok" viewBox="0 0 300 120">
+      <rect width="300" height="120" fill="#E9DCC9"/>
+      <g fill="#141A21" opacity=".9">
+        <rect x="18" y="60" width="10" height="60"/><rect x="40" y="44" width="12" height="76"/>
+        <rect x="64" y="66" width="10" height="54"/><rect x="86" y="52" width="12" height="68"/>
+        <rect x="110" y="72" width="10" height="48"/>
+      </g>
+      <g fill="#A32B31"><circle cx="46" cy="40" r="6"/><circle cx="92" cy="48" r="5"/><circle cx="24" cy="56" r="4"/></g>
+      <g fill="#141A21" opacity=".75">
+        <circle cx="196" cy="70" r="16"/><rect x="180" y="84" width="32" height="36"/>
+        <circle cx="242" cy="76" r="13"/><rect x="229" y="88" width="26" height="32"/>
+        <circle cx="274" cy="82" r="11"/><rect x="263" y="92" width="22" height="28"/>
+      </g>
+      <g fill="#141A21" opacity=".22">
+        <circle cx="150" cy="40" r="16"/><circle cx="172" cy="28" r="20"/><circle cx="198" cy="20" r="14"/>
+        <circle cx="216" cy="30" r="17"/><circle cx="238" cy="18" r="13"/>
+      </g>
+      <g fill="#A32B31"><path d="M150 62 l8 -14 l8 14 z"/></g>
+      <rect x="0" y="112" width="300" height="8" fill="#141A21"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="page">
+  <div class="topbar"></div>
+
+  <div class="kick">
+    <span class="l">The World in One Day</span>
+    <span class="r">31 stories · 9 regions · 15 fields · every one first reported Thursday 26 November 2026</span>
+  </div>
+
+  <div class="mast"><h1>Thursday 26 November 2026</h1></div>
+  <div class="motto">The nor'easter reaches New York, <b>Europe's leaders fail to agree</b>, and Iran's drones kill two Italians in Kuwait</div>
+
+  <div class="stats">
+    <div class="stat"><div class="n">65 mph</div><div class="t">gusts forecast<br>in New York</div></div>
+    <div class="stat"><div class="n">€1.6tn</div><div class="t">EU budget<br>left unagreed</div></div>
+    <div class="stat"><div class="n">€45bn</div><div class="t">Kyiv loan<br>still on the table</div></div>
+    <div class="stat"><div class="n">87</div><div class="t">Russian drones<br>and missiles downed</div></div>
+    <div class="stat"><div class="n">12,000+</div><div class="t">Ebola cases<br>in DR Congo</div></div>
+    <div class="stat"><div class="n">3.25%</div><div class="t">Bank of Korea's<br>new rate</div></div>
+    <div class="stat"><div class="n">20%</div><div class="t">top tariff proposed<br>on 14 partners</div></div>
+    <div class="stat"><div class="n">13</div><div class="t">dead in the<br>West Java mine</div></div>
+  </div>
+
+  <div class="regions">
+    <span class="rg x"><i></i>N. America <b>4</b></span>
+    <span class="rg p"><i></i>Latin America <b>3</b></span>
+    <span class="rg p"><i></i>Europe <b>5</b></span>
+    <span class="rg w"><i></i>Middle East <b>6</b></span>
+    <span class="rg h"><i></i>Africa <b>4</b></span>
+    <span class="rg w"><i></i>South Asia <b>1</b></span>
+    <span class="rg e"><i></i>East Asia <b>3</b></span>
+    <span class="rg h"><i></i>S.E. Asia <b>3</b></span>
+    <span class="rg p"><i></i>Oceania <b>1</b></span>
+    <span class="rg x"><i></i>World <b>1</b></span>
+  </div>
+
+  <div class="row hero">
+    <article class="card" style="--acc:var(--red)">
+      <div class="art"><svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice"><use href="#s-storm"/></svg></div>
+      <div class="ck"><span class="pl">New York · United States</span><span>Weather</span><span class="tg">Reported</span></div>
+      <h2>Nor'easter shuts New York; the 100th parade waits for Saturday</h2>
+      <p class="deck">Gusts of 65 mph, coastal flooding and outages. The parade was called off on Wednesday, a first in 100 years.</p>
+      <p class="src">AP · NWS · NYC Mayor's Office</p>
+    </article>
+
+    <article class="card" style="--acc:var(--blue)">
+      <div class="art"><svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice"><use href="#s-summit"/></svg></div>
+      <div class="ck"><span class="pl">Brussels · Europe</span><span>Politics</span><span class="tg">No deal</span></div>
+      <h2>EU leaders fail to agree Kyiv's €45bn loan</h2>
+      <p class="deck">A €1.6tn budget for 2028-34 splits them; Germany threatens a veto, and Spain's Sánchez stays home.</p>
+      <p class="src">Euronews · European Council</p>
+    </article>
+
+    <article class="card" style="--acc:var(--red)">
+      <div class="art"><svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice"><use href="#s-gulf"/></svg></div>
+      <div class="ck"><span class="pl">Kuwait City · Middle East</span><span>War</span><span class="tg">Confirmed</span></div>
+      <h2>Iran's drones kill two Italians in Kuwait</h2>
+      <p class="deck">Air defences downed them; debris killed radar technicians. Two tankers burn in the Strait of Hormuz.</p>
+      <p class="src">AP · Xinhua · IRGC statement</p>
+    </article>
+  </div>
+
+  <div class="row mid a">
+    <article class="card" style="--acc:var(--red)">
+      <div class="art"><svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice"><use href="#s-kyiv"/></svg></div>
+      <div class="ck"><span class="pl">Kyiv · Ukraine</span><span>War</span></div>
+      <h2>Night barrage: 87 missiles and drones downed</h2>
+      <p class="deck">Three killed; NATO sends AWACS to Poland after missiles fall there.</p>
+      <p class="src">Euronews · NATO</p>
+    </article>
+    <article class="card" style="--acc:var(--red)">
+      <div class="art"><svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice"><use href="#s-gaza"/></svg></div>
+      <div class="ck"><span class="pl">Gaza · Middle East</span><span>War</span></div>
+      <h2>Five strikes kill 10, among them a Hamas official</h2>
+      <p class="deck">Israel names Khaled Abu Nada; hospitals report the dead across the strip.</p>
+      <p class="src">AP</p>
+    </article>
+    <article class="card" style="--acc:var(--ochre)">
+      <div class="art"><svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice"><use href="#s-trade"/></svg></div>
+      <div class="ck"><span class="pl">Washington · United States</span><span>Trade</span></div>
+      <h2>Tariffs up to 20% proposed for 14 trade partners</h2>
+      <p class="deck">A Section 301 case adds China, the EU, India and 11 more.</p>
+      <p class="src">NPR · USTR</p>
+    </article>
+    <article class="card" style="--acc:var(--ochre)">
+      <div class="art"><svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice"><use href="#s-rate"/></svg></div>
+      <div class="ck"><span class="pl">Seoul · South Korea</span><span>Economy</span></div>
+      <h2>Bank of Korea raises its rate to 3.25%</h2>
+      <p class="deck">A chip-led boom lifts next year's growth outlook to 4.1%.</p>
+      <p class="src">AP</p>
+    </article>
+  </div>
+
+  <div class="row mid">
+    <article class="card" style="--acc:var(--teal)">
+      <div class="art"><svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice"><use href="#s-ebola"/></svg></div>
+      <div class="ck"><span class="pl">DR Congo · Africa</span><span>Health</span></div>
+      <h2>Ebola passes 12,000 cases, the second-worst on record</h2>
+      <p class="deck">Responders pause work in some zones as the outbreak widens.</p>
+      <p class="src">Reuters</p>
+    </article>
+    <article class="card" style="--acc:var(--red)">
+      <div class="art"><svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice"><use href="#s-mine"/></svg></div>
+      <div class="ck"><span class="pl">West Java · Indonesia</span><span>Disaster</span></div>
+      <h2>Flooded gold mine: 13 dead, 13 still missing</h2>
+      <p class="deck">Water 100 metres down stalls the rescue; the pit had no permit.</p>
+      <p class="src">Xinhua</p>
+    </article>
+    <article class="card" style="--acc:var(--ochre)">
+      <div class="art"><svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice"><use href="#s-bank"/></svg></div>
+      <div class="ck"><span class="pl">Buenos Aires · Argentina</span><span>Economy</span></div>
+      <h2>Congress bars the central bank from printing for the state</h2>
+      <p class="deck">A 141-0 vote writes the ban into the bank's charter as recession is confirmed.</p>
+      <p class="src">AP</p>
+    </article>
+    <article class="card" style="--acc:var(--red)">
+      <div class="art"><svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice"><use href="#s-bangkok"/></svg></div>
+      <div class="ck"><span class="pl">Bangkok · Thailand</span><span>Disaster</span></div>
+      <h2>Refinery blast sends black smoke over Bangkok</h2>
+      <p class="deck">Bangchak's oil depot burns; nearby residents are told to leave.</p>
+      <p class="src">Euronews</p>
+    </article>
+  </div>
+
+  <div class="bottom">
+    <section class="map">
+      <div class="bh"><h3>Where it happened</h3><span>Cards 1-11</span></div>
+      <svg viewBox="0 0 300 130">
+        <g fill="#141A21" opacity=".14">
+          <path d="M22 26 L58 18 L86 24 L96 44 L78 52 L70 66 L58 58 L48 70 L40 52 L26 42 Z"/>
+          <path d="M74 84 L92 78 L100 96 L92 118 L80 128 L72 110 L68 94 Z"/>
+          <path d="M150 24 L176 20 L184 34 L172 44 L154 42 Z"/>
+          <path d="M154 54 L180 50 L190 70 L182 94 L166 102 L156 84 L150 66 Z"/>
+          <path d="M188 22 L246 16 L272 30 L268 52 L240 60 L214 56 L196 42 Z"/>
+          <path d="M232 66 L252 64 L260 72 L244 78 Z"/>
+          <path d="M244 96 L272 92 L282 106 L262 116 L246 110 Z"/>
+        </g>
+        <g font-family="Inter,sans-serif" font-size="7" font-weight="800" fill="#F7F2E7" text-anchor="middle">
+          <g><circle cx="66" cy="34" r="6.4" fill="#A32B31"/><text x="66" y="36.4">1</text></g>
+          <g><circle cx="163" cy="30" r="6.4" fill="#1C4A67"/><text x="163" y="32.4">2</text></g>
+          <g><circle cx="197" cy="55" r="6.4" fill="#A32B31"/><text x="197" y="57.4">3</text></g>
+          <g><circle cx="181" cy="31" r="6.4" fill="#A32B31"/><text x="181" y="33.4">4</text></g>
+          <g><circle cx="187" cy="60" r="6.4" fill="#A32B31"/><text x="187" y="62.4">5</text></g>
+          <g><circle cx="64" cy="43" r="6.4" fill="#9C6B15"/><text x="64" y="45.4">6</text></g>
+          <g><circle cx="247" cy="42" r="6.4" fill="#9C6B15"/><text x="247" y="44.4">7</text></g>
+          <g><circle cx="170" cy="80" r="6.4" fill="#2A6A5F"/><text x="170" y="82.4">8</text></g>
+          <g><circle cx="238" cy="80" r="6.4" fill="#A32B31"/><text x="238" y="82.4">9</text></g>
+          <g><circle cx="86" cy="116" r="6.4" fill="#9C6B15"/><text x="86" y="118.4">10</text></g>
+          <g><circle cx="232" cy="70" r="6.4" fill="#A32B31"/><text x="232" y="72.4">11</text></g>
+        </g>
+      </svg>
+    </section>
+
+    <section class="also-wrap">
+      <div class="bh"><h3>Also on Thursday</h3><span>20 more dispatches, 12-31</span></div>
+      <div class="also">
+        <div class="it"><b>12</b><span><em>Dhaka · Labour</em> — garment wage floor rises 36% to Tk17,000</span></div>
+        <div class="it"><b>13</b><span><em>Riyadh · War</em> — coalition downs two Houthi missiles aimed at the capital</span></div>
+        <div class="it"><b>14</b><span><em>Jazan · War</em> — refinery hit again; a Nepali worker is killed</span></div>
+        <div class="it"><b>15</b><span><em>Taiz · War</em> — Saudi strikes kill four, a child among them</span></div>
+        <div class="it"><b>16</b><span><em>Pyongyang · Security</em> — Kim inspects nuclear plants, seeks a larger arsenal</span></div>
+        <div class="it"><b>17</b><span><em>Tiangong · Science</em> — Shenzhou-24 docks; first Pakistani astronaut aboard</span></div>
+        <div class="it"><b>18</b><span><em>New Delhi · Security</em> — India marks 18 years since the 26/11 attacks</span></div>
+        <div class="it"><b>19</b><span><em>Geneva · Sport</em> — Gukesh and Sindarov draw game three; the match is level</span></div>
+        <div class="it"><b>20</b><span><em>Honiara · Diplomacy</em> — Solomon Islands sign a security pact with Australia</span></div>
+        <div class="it"><b>21</b><span><em>Sofia · Economy</em> — Bulgaria says it will join the €45bn Ukraine loan</span></div>
+        <div class="it"><b>22</b><span><em>Warsaw · Security</em> — Poland plans a no-fly zone on its eastern border</span></div>
+        <div class="it"><b>23</b><span><em>Caracas · Politics</em> — González says he will return from two years of exile</span></div>
+        <div class="it"><b>24</b><span><em>Bissau · Politics</em> — Guinea-Bissau puts its election off to 2028</span></div>
+        <div class="it"><b>25</b><span><em>Tripoli · Diplomacy</em> — Libya publishes its maritime deal with Türkiye</span></div>
+        <div class="it"><b>26</b><span><em>Khartoum · Aid</em> — 795 displaced from West Kordofan in a single day</span></div>
+        <div class="it"><b>27</b><span><em>Baghdad · Politics</em> — four state authorities call a dialogue for 1 December</span></div>
+        <div class="it"><b>28</b><span><em>Murmansk · Politics</em> — Putin dismisses the regional governor</span></div>
+        <div class="it"><b>29</b><span><em>New York · Justice</em> — a UN tribunal faults UNRWA's dismissals</span></div>
+        <div class="it"><b>30</b><span><em>Washington · Defence</em> — a $621.9m F-16 support sale for Ukraine is approved</span></div>
+        <div class="it"><b>31</b><span><em>Brasília · Diplomacy</em> — Brazil withdraws its ambassador from Buenos Aires</span></div>
+      </div>
+    </section>
+
+    <section class="utc">
+      <div class="bh"><h3>The day in UTC</h3><span>Filing times</span></div>
+      <div class="line"><b>04:45</b><span>Brazil pulls its envoy from Argentina</span></div>
+      <div class="line"><b>07:51</b><span>Gaza strikes, Kuwait drones, Hormuz tankers</span></div>
+      <div class="line"><b>09:43</b><span>The storm and the postponed parade</span></div>
+      <div class="line"><b>17:52</b><span>EU leaders deadlock in Brussels</span></div>
+      <div class="line"><b>21:34</b><span>Argentina votes to bar monetary financing</span></div>
+      <div class="dc">
+        <h4>Date check — left out of this edition</h4>
+        <p><b>Wed 25 Nov:</b> the parade's postponement was announced; the storm it met arrived Thursday. Nvidia's slide and the Kospi's 6.2% fall. The tariff plan, first reported Wednesday. Shenzhou-24's launch.</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="foot">
+    <span>Sources: AP · Reuters · Euronews · Xinhua · NPR · Anadolu · Prensa Latina · MercoPress · NWS</span>
+    <span class="mid2">Every scene drawn for this page; no photographs</span>
+    <span>Set in Playfair, Source Serif &amp; Inter</span>
+  </div>
+</div>
+</body>
+</html>
